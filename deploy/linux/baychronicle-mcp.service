@@ -1,0 +1,11 @@
+[Unit]
+Description=BayChronicle read-only MCP
+
+[Service]
+UMask=0077
+ExecStart=%h/.local/bin/baychronicle-mcp --config %h/.config/baychronicle/config.json --http --callers %h/.config/baychronicle/chatgpt/callers.json
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

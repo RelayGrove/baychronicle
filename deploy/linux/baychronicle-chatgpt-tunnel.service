@@ -1,0 +1,15 @@
+[Unit]
+Description=BayChronicle OpenAI Secure MCP Tunnel
+Requires=baychronicle-mcp.service
+After=baychronicle-mcp.service
+
+[Service]
+UMask=0077
+EnvironmentFile=%h/.config/baychronicle/chatgpt/tunnel.env
+ExecStartPre=%h/.local/libexec/baychronicle-mcp-status wait-backend
+ExecStart=%h/.local/share/baychronicle/tunnel-v0.0.22/tunnel-client run --control-plane.api-key=file:%h/.config/baychronicle/chatgpt/runtime-key --mcp.server-url=channel=main,url=http://127.0.0.1:8765/mcp "--mcp.extra-headers=Authorization: file:%h/.config/baychronicle/chatgpt/mcp-bearer" "--mcp.discovery-extra-headers=Authorization: file:%h/.config/baychronicle/chatgpt/mcp-bearer" --health.listen-addr=127.0.0.1:8767
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+{
+  "vehicle_alias": "my-vehicle",
+  "vin": "replace-with-vin-in-private-config",
+  "oauth": {
+    "client_id": "replace-with-fleet-application-id",
+    "token_path": "/absolute/private/path/oauth-grant.json"
+  },
+  "max_pages": 2,
+  "request_limits": {
+    "caller_per_utc_day": 30,
+    "account_per_utc_day": 100
+  }
+}

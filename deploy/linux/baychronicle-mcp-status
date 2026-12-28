@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Report bounded local readiness without invoking any Tesla Fleet tools."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import build_opener, HTTPRedirectHandler, ProxyHandler, Request
+
+
+TOOLS = {
+    "fleet_capabilities", "service_status", "service_history", "service_visit",
+    "service_vehicle", "service_release_notes", "service_recent_alerts",
+}
+PROBE_ERRORS = (OSError, URLError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired)
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def unit_state(action, unit):
+    result = subprocess.run(
+        ["systemctl", "--user", action, unit], capture_output=True, text=True, timeout=2,
+    )
+    return result.stdout.strip() or "unavailable"
+
+
+def backend_ready(opener):
+    endpoint = "http://127.0.0.1:8765/mcp"
+    payload = b'{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+    headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+    try:
+        with opener.open(Request(endpoint, data=payload, headers=headers), timeout=2):
+            return False
+    except HTTPError as error:
+        with error:
+            if error.code != 401:
+                return False
+    headers["Authorization"] = (Path.home() / ".config/baychronicle/chatgpt/mcp-bearer").read_text().strip()
+    with opener.open(Request(endpoint, data=payload, headers=headers), timeout=2) as response:
+        tools = json.loads(response.read(65536))["result"]["tools"]
+    return {tool["name"] for tool in tools} == TOOLS and all(
+        tool["annotations"]["readOnlyHint"] is True for tool in tools
+    )
+
+
+def tunnel_ready(opener):
+    with opener.open("http://127.0.0.1:8767/readyz", timeout=2) as response:
+        return response.status == 200
+
+
+def main():
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    if sys.argv[1:] == ["wait-backend"]:
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline:
+            try:
+                if backend_ready(opener):
+                    return
+            except PROBE_ERRORS:
+                pass
+            time.sleep(0.3)
+        raise SystemExit("BayChronicle MCP backend did not become ready")
+    components = {
+        "backend": ("baychronicle-mcp.service", backend_ready),
+        "tunnel": ("baychronicle-chatgpt-tunnel.service", tunnel_ready),
+    }
+    if len(sys.argv) != 2 or sys.argv[1] not in components:
+        raise SystemExit("Usage: baychronicle-mcp-status backend|tunnel")
+    unit, probe = components[sys.argv[1]]
+    result = {"active": "unknown", "enabled": "unknown", "ready": False}
+    try:
+        result["active"] = unit_state("is-active", unit)
+        result["enabled"] = unit_state("is-enabled", unit)
+        if result["active"] == "active":
+            result["ready"] = probe(opener)
+    except PROBE_ERRORS:
+        pass
+    print(json.dumps(result))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baychronicle"
+version = "0.2.0"
+description = "Read-only vehicle service records CLI and MCP adapter"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.30,<2",
+    "starlette>=0.27",
+    "uvicorn>=0.31",
+]
+
+[project.scripts]
+baychronicle = "baychronicle.cli:main"
+baychronicle-mcp = "baychronicle.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baychronicle"]

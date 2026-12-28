@@ -1,0 +1,572 @@
+{
+  "reviewed_on": "2026-12-11",
+  "groups": {
+    "vehicles": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-endpoints",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/data_report"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/data_report"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/drivers"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/1/vehicles/{vin}/drivers"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/fleet_status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/fleet_telemetry_config"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/1/vehicles/{vin}/fleet_telemetry_config"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/fleet_telemetry_config"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/fleet_telemetry_config_jws"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/fleet_telemetry_errors"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/mobile_enabled"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/nearby_charging_sites"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/recent_alerts"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/release_notes"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/service_data"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/service_history"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/service_history/{service_visit_id}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/invitations"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/invitations"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/invitations/redeem"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/invitations/{id}/revoke"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/signed_command"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/vehicle_data"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/vehicle_data_cached"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/wake_up"
+        }
+      ]
+    },
+    "vehicle_management": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-management",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/1/dx/vehicles/subscriptions/eligibility?vin={vin}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/vehicles/upgrades/eligibility?vin={vin}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/dx/enterprise/v1/{vin}/payer"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/enterprise/v1/{vin}/roles"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/vehicles/options?vin={vin}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/dx/vehicles/pricing"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/vehicles/{vin}/specs"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/warranty/details"
+        }
+      ]
+    },
+    "vehicle_commands": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/vehicle-commands",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/actuate_trunk"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/add_charge_schedule"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/add_precondition_schedule"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/adjust_volume"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/auto_conditioning_start"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/auto_conditioning_stop"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/cancel_software_update"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_max_range"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_port_door_close"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_port_door_open"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_standard"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_start"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/charge_stop"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/clear_pin_to_drive_admin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/door_lock"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/door_unlock"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/erase_user_data"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/flash_lights"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/guest_mode"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/honk_horn"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_next_fav"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_next_track"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_prev_fav"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_prev_track"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_toggle_playback"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_volume_down"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/media_volume_up"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/navigation_gps_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/navigation_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/navigation_sc_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/navigation_waypoints_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/parental_controls_activate"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/parental_controls_clear_pin_admin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/parental_controls_deactivate"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/parental_controls_enable_setting"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/parental_controls_set_speed_limit"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_auto_seat_climate_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_auto_steering_wheel_heat_climate_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_boombox"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_seat_cooler_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_seat_heater_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_start_drive"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_steering_wheel_heat_level_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remote_steering_wheel_heater_request"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remove_charge_schedule"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/remove_precondition_schedule"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/reset_pin_to_drive_pin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/reset_valet_pin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/schedule_software_update"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_bioweapon_mode"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_cabin_overheat_protection"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_charge_limit"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_charging_amps"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_climate_keeper_mode"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_cop_temp"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_pin_to_drive"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_preconditioning_max"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_scheduled_charging"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_scheduled_departure"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_sentry_mode"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_temps"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_valet_mode"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/set_vehicle_name"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/speed_limit_activate"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/speed_limit_clear_pin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/speed_limit_clear_pin_admin"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/speed_limit_deactivate"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/speed_limit_set_limit"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/sun_roof_control"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/trigger_homelink"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/upcoming_calendar_entries"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/vehicles/{vin}/command/window_control"
+        }
+      ]
+    },
+    "charging": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/charging-endpoints",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/1/dx/charging/history"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/charging/invoice/{id}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/dx/charging/sessions"
+        }
+      ]
+    },
+    "energy": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/energy",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/backup"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/calendar_history?kind=backup&start_date={start_date}&end_date={end_date}&period={period}&time_zone={time_zone}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/backup_time_remaining"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/telemetry_history?kind=charge&start_date={start_date}&end_date={end_date}&time_zone={time_zone}"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/charger_live_status"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/calendar_history?kind=energy&start_date={start_date}&end_date={end_date}&period={period}&time_zone={time_zone}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/grid_import_export"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/live_status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/off_grid_vehicle_charging_reserve"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/operation"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/products"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/site_info"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/site_status"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/storm_mode"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/energy_sites/{energy_site_id}/tariff_rate"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/energy_sites/{energy_site_id}/time_of_use_settings"
+        }
+      ]
+    },
+    "users": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/user-endpoints",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/1/users/me"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/users/orders"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/users/region"
+        }
+      ]
+    },
+    "partners": {
+      "reference": "https://developer.tesla.com/docs/fleet-api/endpoints/partner-endpoints",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/1/partner_accounts/fleet_telemetry_error_vins"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/partner_accounts/fleet_telemetry_errors"
+        },
+        {
+          "method": "GET",
+          "path": "/api/1/partner_accounts/public_key?domain={domain}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/1/partner_accounts"
+        }
+      ]
+    }
+  }
+}
