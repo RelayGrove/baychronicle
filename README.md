@@ -1,37 +1,117 @@
 # BayChronicle
 
-BayChronicle is a read-only CLI and MCP server for vehicle service records,
-alerts, and software release notes. It uses Tesla Fleet API for configured
-vehicles. The CLI and MCP adapters use the same
-versioned JSON response. Appointment state stays `unknown` pending validation
-of Tesla's status payload. Final invoice data can be absent.
+Look up completed Tesla service visits, see what work was performed, and
+compare recent alerts from a terminal or an AI assistant. BayChronicle is a
+read-only Python CLI and [Model Context Protocol (MCP)](https://modelcontextprotocol.io/)
+server. Both return the same versioned JSON.
 
-BayChronicle is independent and is not affiliated with or endorsed by Tesla.
-No vehicle commands, booking or cancellation tools are provided. The demo
-runs without an account. Live requests require a separate Fleet application
-and may incur charges.
+[Download v0.2.0](https://github.com/RelayGrove/baychronicle/releases/tag/v0.2.0) ·
+[Install](#install) · [MCP setup](#mcp-setup) ·
+[Connect a vehicle](#configure-tesla-authentication) · [Security](SECURITY.md)
 
-## Develop and test
+## Try a service lookup
 
-Requires Python 3.12 or newer on macOS or Linux and [uv](https://docs.astral.sh/uv/).
-Demo commands and the test suite use synthetic data.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS or
+Linux, run this from any directory. It downloads the GitHub release and its
+dependencies into an isolated environment. The demo uses synthetic records
+and makes no Tesla API calls.
 
 ```sh
-./install.sh
-uv run --locked baychronicle --demo status
-uv run --locked baychronicle --demo history
-uv run --locked baychronicle --demo visit demo-visit
-uv run --locked baychronicle --demo vehicle
-uv run --locked baychronicle --demo release-notes
-uv run --locked baychronicle --demo recent-alerts
-uv run --locked baychronicle capabilities --all
-uv run --locked python -m unittest discover -s tests -v
-uv build
+uvx --python 3.12 --from https://github.com/RelayGrove/baychronicle/releases/download/v0.2.0/baychronicle-0.2.0-py3-none-any.whl baychronicle --demo history
 ```
 
-CI runs the suite and builds the source and wheel distributions on Python
-3.12–3.14. The suite covers credential rotation, request bounds, invoice
-projection, CLI output, and both MCP transports.
+The first entry in `result.visits` looks like this.
+
+```json
+{
+  "service_visit_id": "demo-visit",
+  "status": "delivered",
+  "visit_type": "mobile",
+  "completed_at": "2026-01-02T15:05:00Z"
+}
+```
+
+## Install
+
+Install both commands from the pinned GitHub wheel. No Git checkout is required.
+BayChronicle requires Python 3.12 or newer.
+
+```sh
+uv tool install --python 3.12 https://github.com/RelayGrove/baychronicle/releases/download/v0.2.0/baychronicle-0.2.0-py3-none-any.whl
+baychronicle --demo visit demo-visit
+```
+
+Look for **Example tire rotation** in `result.work_items`. If your shell
+cannot find either command, run `uv tool update-shell` and reopen the terminal.
+The [release assets](https://github.com/RelayGrove/baychronicle/releases/tag/v0.2.0)
+include the source distribution and SHA-256 checksums.
+
+| What to check | CLI example | MCP tool |
+| --- | --- | --- |
+| Completed visits | `baychronicle --demo history` | `service_history` |
+| Work items and available invoice details | `baychronicle --demo visit demo-visit` | `service_visit` |
+| Service status | `baychronicle --demo status` | `service_status` |
+| Cached vehicle readings | `baychronicle --demo vehicle` | `service_vehicle` |
+| Firmware release notes | `baychronicle --demo release-notes` | `service_release_notes` |
+| Recent vehicle alerts | `baychronicle --demo recent-alerts` | `service_recent_alerts` |
+| Supported operations and endpoint inventory | `baychronicle capabilities --all` | `fleet_capabilities` |
+
+## MCP setup
+
+Install the wheel above, then choose one local stdio configuration. Use
+`command -v baychronicle-mcp` to find the executable. If your client cannot
+find it on its PATH, replace the command name with that absolute path.
+
+### Codex
+
+Add this block to [Codex configuration](https://developers.openai.com/codex/mcp/)
+in `~/.codex/config.toml`.
+
+```toml
+[mcp_servers.baychronicle]
+command = "baychronicle-mcp"
+args = ["--demo"]
+```
+
+### Claude Desktop
+
+On macOS, merge this entry into `claude_desktop_config.json` using
+**Settings → Developer → Edit Config**. Preserve any existing servers.
+See the [local server guide](https://modelcontextprotocol.io/docs/develop/build-server).
+
+```json
+{
+  "mcpServers": {
+    "baychronicle": {
+      "command": "baychronicle-mcp",
+      "args": ["--demo"]
+    }
+  }
+}
+```
+
+### Verify the connection
+
+Restart the client and try this prompt.
+
+> Use BayChronicle to list completed visits. Open the most recent visit
+> and tell me what work was performed.
+
+The client should call `service_history`, then `service_visit` with
+`{"service_visit_id":"demo-visit"}` and report a tire rotation.
+
+For live use on a trusted machine, [configure Tesla access](#configure-tesla-authentication)
+first. Replace `["--demo"]` with `["--config", "/absolute/private/path/config.json"]`.
+Keep tokens out of client settings. A connected assistant can receive vehicle
+records. For shared hosts or hosted chats, review [HTTP access](#mcp) and
+[project-scoped grants](#project-scoped-grants) before connecting.
+
+## Before using live data
+
+BayChronicle is independent and is not affiliated with or endorsed by Tesla.
+It cannot send vehicle commands or book or cancel appointments. Live Fleet API
+reads may incur charges. Appointment state stays `unknown` pending validation
+of Tesla's status payload. Final invoice data can be absent.
 
 ## Configure Tesla authentication
 
@@ -129,14 +209,13 @@ report the mismatch to Tesla Fleet support.
 
 ## MCP
 
-The read tools are `service_status`, `service_history`, `service_visit`, and
-`service_vehicle`, `service_release_notes`, and `service_recent_alerts`.
+See [the command and tool table](#install) for all seven tools.
 The offline `fleet_capabilities` tool takes an optional
 `include_routes` flag. A visit ID must have appeared in the vehicle's bounded history. A successful
 response includes a receipt, source and fetch time. HTTP additionally identifies
 the authenticated caller. Allowlist files and grants belong on the server.
 
-- **Stdio**. Register the absolute path to `.venv/bin/baychronicle-mcp` in the
+- **Stdio**. Register the absolute path to `baychronicle-mcp` in the
   MCP client and pass `--demo`, or pass `--config` with the credential host's
   private config for an approved live install.
 - **Streamable HTTP**. The optional endpoint binds to `127.0.0.1` and checks a
@@ -146,7 +225,7 @@ the authenticated caller. Allowlist files and grants belong on the server.
   in a mode-0600 file. Replace it atomically to rotate or revoke access.
 
 ```sh
-.venv/bin/baychronicle-mcp --demo --http --callers /absolute/private/path/callers.json
+baychronicle-mcp --demo --http --callers /absolute/private/path/callers.json
 ```
 
 This serves `http://127.0.0.1:8765/mcp`. A request without a valid token
@@ -195,6 +274,28 @@ account can read each other's files or change directory. For untrusted projects,
 isolate the bridge and credentials under a separate account or sandbox and
 expose only its stdio pipes to the approved session. Never expose the direct
 CLI, local Fleet configuration or unguarded stdio server to those projects.
+
+## Develop and test
+
+Requires Python 3.12 or newer on macOS or Linux and [uv](https://docs.astral.sh/uv/).
+From a source checkout, run the following commands with synthetic data.
+
+```sh
+./install.sh
+uv run --locked baychronicle --demo status
+uv run --locked baychronicle --demo history
+uv run --locked baychronicle --demo visit demo-visit
+uv run --locked baychronicle --demo vehicle
+uv run --locked baychronicle --demo release-notes
+uv run --locked baychronicle --demo recent-alerts
+uv run --locked baychronicle capabilities --all
+uv run --locked python -m unittest discover -s tests -v
+uv build
+```
+
+CI runs the suite and builds the source and wheel distributions on Python
+3.12–3.14. The suite covers credential rotation, request bounds, invoice
+projection, CLI output, and both MCP transports.
 
 ## Deploy and release on the deployment host
 
